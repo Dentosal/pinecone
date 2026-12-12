@@ -190,7 +190,7 @@ mod test {
 
         assert!([1] == res);
 
-        let res = VarintUsize(usize::max_value()).to_buf(&mut buf);
+        let res = VarintUsize(usize::MAX).to_buf(&mut buf);
 
         // AJM TODO
         if VarintUsize::varint_usize_max() == 5 {
@@ -232,16 +232,16 @@ mod test {
         let output: Vec<u8> = to_vec(&BasicEnum::Bim).unwrap();
         assert_eq!(&[0x01], output.deref());
 
-        let output: Vec<u8> = to_vec(&DataEnum::Bim(u64::max_value())).unwrap();
+        let output: Vec<u8> = to_vec(&DataEnum::Bim(u64::MAX)).unwrap();
         assert_eq!(
             &[0x01, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
             output.deref()
         );
 
-        let output: Vec<u8> = to_vec(&DataEnum::Bib(u16::max_value())).unwrap();
+        let output: Vec<u8> = to_vec(&DataEnum::Bib(u16::MAX)).unwrap();
         assert_eq!(&[0x00, 0xFF, 0xFF], output.deref());
 
-        let output: Vec<u8> = to_vec(&DataEnum::Bap(u8::max_value())).unwrap();
+        let output: Vec<u8> = to_vec(&DataEnum::Bap(u8::MAX)).unwrap();
         assert_eq!(&[0x02, 0xFF], output.deref());
 
         let output: Vec<u8> = to_vec(&DataEnum::Kim(EnumStruct {

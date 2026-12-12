@@ -209,13 +209,6 @@ where
         VarintUsize(variant_index as usize).serialize(&mut *self)?;
         Ok(self)
     }
-
-    fn collect_str<T: ?Sized>(self, _value: &T) -> Result<Self::Ok>
-    where
-        T: core::fmt::Display,
-    {
-        unreachable!()
-    }
 }
 
 impl<'a, F> ser::SerializeSeq for &'a mut Serializer<F>

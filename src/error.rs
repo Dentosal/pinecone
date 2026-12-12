@@ -42,7 +42,6 @@ impl Display for Error {
 }
 
 /// This is the Result type used by Pinecone.
-#[must_use]
 pub type Result<T> = ::core::result::Result<T, Error>;
 
 impl serde::ser::Error for Error {

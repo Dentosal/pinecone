@@ -52,12 +52,6 @@ struct PairStruct(u8, u16);
 struct TupleStruct((u8, u16));
 
 #[derive(Serialize, Deserialize, Debug, Eq, PartialEq)]
-struct RefStruct<'a> {
-    bytes: &'a [u8],
-    str_s: &'a str,
-}
-
-#[derive(Serialize, Deserialize, Debug, Eq, PartialEq)]
 struct GenericVector<T>(Vec<T>);
 
 #[derive(Serialize, Deserialize, Debug, Eq, PartialEq)]
@@ -97,11 +91,11 @@ fn loopback() {
     // Enums
     test_one(BasicEnum::Bim, &[0x01]);
     test_one(
-        DataEnum::Bim(u64::max_value()),
+        DataEnum::Bim(u64::MAX),
         &[0x01, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF],
     );
-    test_one(DataEnum::Bib(u16::max_value()), &[0x00, 0xFF, 0xFF]);
-    test_one(DataEnum::Bap(u8::max_value()), &[0x02, 0xFF]);
+    test_one(DataEnum::Bib(u16::MAX), &[0x00, 0xFF, 0xFF]);
+    test_one(DataEnum::Bap(u8::MAX), &[0x02, 0xFF]);
     test_one(
         DataEnum::Kim(EnumStruct {
             eight: 0xF0,
